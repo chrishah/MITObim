@@ -40,7 +40,7 @@ def parse_arguments():
     import sys
     import argparse
 
-    VERSION="0.1"
+    VERSION="0.2"
     DESCRIPTION='''
     downsample.py - version: v.%s
 

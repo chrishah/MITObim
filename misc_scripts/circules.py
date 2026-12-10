@@ -3,7 +3,7 @@
 import sys,warnings
 import argparse
 
-VERSION="0.5"
+VERSION="0.6"
 DESCRIPTION='''
 
 circules - checks for circularity in nucleotide sequences
