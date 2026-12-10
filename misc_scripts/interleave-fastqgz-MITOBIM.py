@@ -16,20 +16,20 @@ def interleave(f1, f2):
         line = f1.readline()
         if line.strip() == "":
             break
-        print re.sub(r" 1:N.*", "/1",line.strip())
+        print(re.sub(r" 1:N.*", "/1",line.strip()))
 
-        for i in xrange(3):
-            print re.sub(r" 2:N.*","/2",f1.readline().strip())
+        for i in range(3):
+            print(re.sub(r" 2:N.*","/2",f1.readline().strip()))
 
-        for i in xrange(4):
-            print re.sub(r" 2:N.*","/2",f2.readline().strip())
+        for i in range(4):
+            print(re.sub(r" 2:N.*","/2",f2.readline().strip()))
 
 if __name__ == '__main__':
     try:
         file1 = sys.argv[1]
         file2 = sys.argv[2]
     except:
-        print __doc__
+        print(__doc__)
         sys.exit(1)
 
     if file1[-2:] == "gz":
