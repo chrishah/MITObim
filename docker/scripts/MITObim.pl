@@ -289,7 +289,7 @@ foreach (@iteration){
 		print "@output\n";
 	}
 	if (!-s "$strainname-readpool-it$currentiteration.fastq"){
-		print "\nyour readpool does not contain any reads with reasonable match (k = $k_bait) to your reference - Maybe you ll want to try different settings or even a different reference?\n\n";
+		print "\nyour readpool does not contain any reads with reasonable match (k = $k_bait) to your reference - Maybe you'll want to try different settings or even a different reference?\n\n";
 		exit;
 	}
 	unless ($exit == 0){
