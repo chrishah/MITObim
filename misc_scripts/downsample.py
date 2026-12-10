@@ -29,6 +29,8 @@ downsample.py -s 20 -r test.fastq.gz -r test2.fastq | gzip > test.subsample_20.f
 
 """
 
+from __future__ import print_function
+
 import sys
 # import re
 # import random
@@ -72,9 +74,9 @@ def parse_arguments():
     parser.add_argument("--version", action="version", version=VERSION)
 
     if not parser.parse_args().reads or len(sys.argv) == 1:
-        print
+        print()
         parser.print_usage()
-        print
+        print()
         sys.exit(1)
 
     return parser.parse_args()
@@ -100,7 +102,7 @@ def decide(string, percent):
     import random
 
     if (random.randint(1,100) <= percent):
-        print string,
+        print(string, end=' ')
 
 def sample_interleave(file1, file2, percent):
 
@@ -113,10 +115,10 @@ def sample_interleave(file1, file2, percent):
             break
         out+=re.sub(r" 1:n.*", "/1",line)
 
-        for i in xrange(3):
+        for i in range(3):
             out+=re.sub(r" 2:n.*","/2",file1.readline())
 
-        for i in xrange(4):
+        for i in range(4):
             out+=re.sub(r" 2:n.*","/2",file2.readline())
 
         decide(out, percent)
@@ -131,7 +133,7 @@ def sample(fi, percent, step):
         if line.strip() == "":
             break
         out+=line
-        for i in xrange(step-1):
+        for i in range(step-1):
             out+=fi.readline()
 
         decide(out, percent)
