@@ -7,7 +7,7 @@ Usage:
     interleave-fasta fasta_file1 fasta_file2
 """
 
-import sys,re 
+import sys,re
 
 def interleave(f1, f2):
     """Interleaves two (open) fastq files.
@@ -17,10 +17,10 @@ def interleave(f1, f2):
         if line.strip() == "":
             break
         print re.sub(r" 1:N.*", "/1",line.strip())
-        
+
         for i in xrange(3):
             print re.sub(r" 2:N.*","/2",f1.readline().strip())
-        
+
         for i in xrange(4):
             print re.sub(r" 2:N.*","/2",f2.readline().strip())
 
@@ -42,4 +42,4 @@ if __name__ == '__main__':
             with open(file2) as f2:
                 interleave(f1, f2)
     f1.close()
-    f2.close() 
+    f2.close()
