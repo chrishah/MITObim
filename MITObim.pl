@@ -1,8 +1,9 @@
-#! /usr/bin/perl
+#!/usr/bin/env perl
 #
 # MITObim - mitochondrial baiting and iterative mapping
-# wrapper script version 1.9.1
+# wrapper script version 1.9.2
 # Author: Christoph Hahn, 2012-2018
+# Revisions: Peter J. A. Cock, 2026
 # christoph.hahn@uni-graz.at
 
 use strict;
@@ -282,8 +283,8 @@ foreach (@iteration){
 		}
 	}
 	print "\nfishing readpool using mirabait (k = $k_bait)\n\n";
-	
-	@output = qx($mirabait -k $k_bait -n 1 baitfile.fasta $readpool $strainname-readpool-it$currentiteration);
+
+	@output = qx($mirabait -k $k_bait -n 1 -b baitfile.fasta -P $readpool -o $strainname-readpool-it$currentiteration.fastq);
 	$exit = $? >> 8;
 	unless (!$noshow){
 		print "@output\n";
@@ -326,7 +327,6 @@ foreach (@iteration){
 		}
 		close(FH1);
 		close(FH2);
-#		@output = (`miraconvert -f fastq -t fastq -n list $readpool $strainname-$refname\_in.$platform 2>&1`);
 		@output = qx($miraconvert -f fastq -t fastq -n list $readpool $strainname-readpool-it$currentiteration );
 		$exit = $? >> 8;
 		unless (!$noshow){
@@ -532,9 +532,9 @@ sub extract_backbone{
 	my $cmd;
 
 	if ($iteration<2){
-		$cmd = "$miraconvert -f maf -t fasta -A \"$platform_settings -CO:fnicpst=yes\" $maf tmp"
+		$cmd = "$miraconvert -f maf -t fasta -P \"$platform_settings -CO:fnicpst=yes\" $maf tmp"
 	}else{
-		$cmd = "$miraconvert -f maf -t fasta -y $min_contig_cov -x $min_len -A \"$platform_settings -CO:fnicpst=yes\" $maf tmp"
+		$cmd = "$miraconvert -f maf -t fasta -y $min_contig_cov -x $min_len -P \"-CO:fnic=yes $platform_settings\" $maf tmp"
 	}
 
 	@output= qx($cmd);
@@ -1040,7 +1040,7 @@ sub create_manifest {
 	open (MANIFEST,">manifest.conf") or die $!;
 	print MANIFEST "#manifest file for iteration $iter created by MITObim\n\nproject = $sampleID-$refID
 	\njob = genome,$mmode,accurate
-	\nparameters = -NW:mrnl=0:cac=warn$NFS_warn -AS:nop=1 $redirect $overhang $platform $trim -CO:msr=no $solexa_mismatches\n";
+	\nparameters = -NW:mrnl=0:cpec=no:cac=warn$NFS_warn -AS:nop=1 $redirect $overhang $platform $trim -CO:msr=no $solexa_mismatches\n";
 	my @technology = split("_",$platform);
 	#-notraceinfo -
 	if ($mmode eq "mapping"){
